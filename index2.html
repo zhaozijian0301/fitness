@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3f66">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEOElEQVR4nO3dzW7cVBQHcDua12CVICZPwSNAywopDTsQO1ZIFFTK1x6pBMoSNkiIUN6mguRhWEAgivJ3Mol9P9zfT15Nk/jcM7fnnuuxk/G1N98f4Dp7tQOgXSYH0WYYxtox0KiNuUGichDpOYhMDqLNMFpWuJ7KQbQZNaQEKgeRnoNI5SAyOYgsK0QqB5HPVohUDiI9B9HG1CCxrBBpSIncJkikchDpOYhUDiI9B5FlhciyQrRx9ZxE5SDScxCpHES2skSWFSLLCpHKQeQ2QSKVg8hT9kQqB5HrHES2skSWFSJbWSKVg0jPQaRyENnKErlCSmRZIdKQEuk5iFQOIj0HkclB5LMVIpWDSENK5Cl7IpWDaFPrxOd/fD79BQdvf1Emkha0mY1x/62nhU95YyIuW/0UaTkb437Z852/eLLrtxw8+HKJSFrQeDaKbmXvkIs7f1f72s/G3jCMZY77jOr8xZNiccrGf4eLYETj/oOvCpzm/PfP7v9DDh5+ff8f0oJesqFyEPX0l5o6CrWAAtno6wppR6EWsHg2urpN8CLUs9NPL7/8+jvfVAjmFpaNc/k3rthWdhbjMIxXMj78+x7U351eOSbjnC0btrL/Ozt9vNPrtfQS57S9YRxLHHOYzuzZ6eNCY7npuDnOWSw/kM4qx7Sz3z6pHUITMcxlVZODefW1lb2NlQ1ngq3srlY2nAnLj3RtT9mvbDgTCoxUz0Gk5+iXnmNXKxvOhAI9x+JnKOuvXz+uHcJ6rG9ZeXVoSKnHU/bdWv6NUzmI9Bz9Wn4ra1XpVIE3zrJCZFnpl4aUemxlu2UrS0V6jn4V+FR2Xd5499u6Afz5y0d1A5iRj+y7VeQj+5Wlc2XDmVDgCunSZyhrZcOZUGCkKke/3Ca4q5UNZ4KeY3crG84EF8GoZ6/Qr6soYnv0rNBw8rE9elZotMuPpadf3rI9+u6mf609NYZxGMZbxDmLxQfS2bKSMjtfxufRS5zTeqocF/8vT668uj06qV4trqsfE3HOlo1Fj662shehbh+dXPt6a5aNc/lR9/SUfUehFuApe2oyOYjG7aPvy5zp5c8f3ufbD49/mCuSFnSRDZWDqNwf4zk8fn7nKA+Pn1ffmr6C2ShaOe6WkfvksWXtZ2PcFk/9y58+uP0XH77343KRtKDlbFSYHP+4MSmrnxaXtZmNapOD9m1GT7wR2MoSre82QWajchB5yp5I5SAyOYg0pERd3SZIWSoH0dqesmdGKgeRnoPIVpbIskJkWSFSOYj0HEQqB5Geg8gVUiLLCpGGlMhtgkQqB5Geg0jlIHKdg8iyQmRZIfKUPZHKQaTnIFI5iGxliSwrRJYVIpWDSM9BpHIQuYeUSENK5DZBIpWDSENKZCtLpHIQ6TmITA4iW1kiV0iJNKREeg4iPQeRykFkchBpSIl8tkKkchDpOYj+BtD1iol6RtUCAAAAAElFTkSuQmCC">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIuWBpei6q+iuoeWIkiIsICJzaG9ydF9uYW1lIjogIuWBpei6q+iuoeWIkiIsICJzdGFydF91cmwiOiAiLi/ljZXmlofku7bniYguaHRtbCIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAiYmFja2dyb3VuZF9jb2xvciI6ICIjZWVmMmY3IiwgInRoZW1lX2NvbG9yIjogIiMxZDNmNjYiLCAiaWNvbnMiOiBbeyJzcmMiOiAiZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFMUUFBQUMwQ0FJQUFBQ3lyNUZsQUFBRU9FbEVRVlI0bk8zZHpXN2NWQlFIY0R1YTEyQ1ZJQ1pQd1NOQXl3b3BEVHNRTzFaSUZGVEsxeDZwQk1vU05raUlVTjZtZ3VSaFdFQWdpdkozTW9sOVA5emZUMTVOay9qY003Zm5udXV4ay9HMU45OGY0RHA3dFFPZ1hTWUgwV1lZeHRveDBLaU51VUdpY2hEcE9ZaE1EcUxOTUZwV3VKN0tRYlFaTmFRRUtnZVJub05JNVNBeU9ZZ3NLMFFxQjVIUFZvaFVEaUk5QjlIRzFDQ3hyQkJwU0luY0praWtjaERwT1loVURpSTlCNUZsaGNpeVFyUng5WnhFNVNEU2N4Q3BIRVMyc2tTV0ZTTExDcEhLUWVRMlFTS1ZnOGhUOWtRcUI1SHJIRVMyc2tTV0ZTSmJXU0tWZzBqUFFhUnlFTm5LRXJsQ1NtUlpJZEtRRXVrNWlGUU9JajBIa2NsQjVMTVZJcFdEU0VOSzVDbDdJcFdEYUZQcnhPZC9mRDc5QlFkdmYxRW1raGEwbVkxeC82Mm5oVTk1WXlJdVcvMFVhVGtiNDM3Wjg1Mi9lTExydHh3OCtIS0pTRnJRZURhS2JtWHZrSXM3ZjFmNzJzL0czakNNWlk3N2pPcjh4Wk5pY2NyR2Y0ZUxZRVRqL29PdkNwem0vUGZQN3Y5RERoNStmZjhmMG9KZXNxRnlFUFgwbDVvNkNyV0FBdG5vNndwcFI2RVdzSGcydXJwTjhDTFVzOU5QTDcvOCtqdmZWQWptRnBhTmMvazNydGhXZGhiak1JeFhNajc4K3g3VTM1MWVPU2JqbkMwYnRyTC9PenQ5dk5QcnRmUVM1N1M5WVJ4TEhIT1l6dXpaNmVOQ1k3bnB1RG5PV1N3L2tNNHF4N1N6M3o2cEhVSVRNY3hsVlpPRGVmVzFsYjJObFExbmdxM3NybFkybkFuTGozUnRUOW12YkRnVENveFV6MEdrNStpWG5tTlhLeHZPaEFJOXgrSm5LT3V2WHordUhjSjZyRzlaZVhWb1NLbkhVL2JkV3Y2TlV6bUk5Qno5V240cmExWHBWSUUzenJKQ1pGbnBsNGFVZW14bHUyVXJTMFY2am40VitGUjJYZDU0OTl1NkFmejV5MGQxQTVpUmoreTdWZVFqKzVXbGMyWERtVkRnQ3VuU1p5aHJaY09aVUdDa0trZS8zQ2E0cTVVTlo0S2VZM2NyRzg0RUY4R29aNi9RcjZzb1ludjByTkJ3OHJFOWVsWm90TXVQcGFkZjNySTkrdTZtZjYwOU5ZWnhHTVpieERtTHhRZlMyYktTTWp0Znh1ZlJTNXpUZXFvY0YvOHZUNjY4dWowNnFWNHRycXNmRTNIT2xvMUZqNjYyc2hlaGJoK2RYUHQ2YTVhTmMvbFI5L1NVZlVlaEZ1QXBlMm95T1lqRzdhUHZ5NXpwNWM4ZjN1ZmJENDkvbUN1U0ZuU1JEWldEcU53ZjR6azhmbjduS0ErUG4xZmZtcjZDMlNoYU9lNldrZnZrc1dYdFoyUGNGay85eTU4K3VQMFhINzczNDNLUnRLRGxiRlNZSFArNE1TbXJueGFYdFptTmFwT0Q5bTFHVDd3UjJNb1NyZTgyUVdhamNoQjV5cDVJNVNBeU9ZZzBwRVJkM1NaSVdTb0gwZHFlc21kR0tnZVJub1BJVnBiSXNrSmtXU0ZTT1lqMEhFUXFCNUdlZzhnVlVpTExDcEdHbE1odGdrUXFCNUdlZzBqbElIS2RnOGl5UW1SWklmS1VQWkhLUWFUbklGSTVpR3hsaVN3clJKWVZJcFdEU005QnBISVF1WWVVU0VOSzVEWkJJcFdEU0VOS1pDdExwSElRNlRtSVRBNGlXMWtpVjBpSk5LUkVlZzRpUFFlUnlrRmtjaEJwU0lsOHRrS2tjaERwT1lqK0J0RDFpb2w2UnRVQ0FBQUFBRWxGVGtTdVFtQ0MiLCAic2l6ZXMiOiAiMTgweDE4MCIsICJ0eXBlIjogImltYWdlL3BuZyJ9XX0=">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="健身计划">
+<title>健身计划 · 手机版</title>
+<style>
+  :root{
+    --bg:#eef2f7; --card:#ffffff; --ink:#1f2933; --muted:#6b7785;
+    --brand:#1d3f66; --accent:#2f6fb3; --line:#e3eaf2;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); font-size:16px; line-height:1.6;
+    padding-bottom:calc(74px + env(safe-area-inset-bottom));
+  }
+  header{
+    position:sticky; top:0; z-index:10; padding:16px 18px 14px;
+    background:linear-gradient(135deg,#1d3f66,#2f6fb3); color:#fff;
+    border-radius:0 0 18px 18px; box-shadow:0 4px 14px rgba(29,63,102,.18);
+  }
+  header h1{margin:0; font-size:21px; letter-spacing:.5px}
+  header .sub{margin-top:2px; font-size:13px; color:#cfe0f2}
+  main{padding:12px 12px 0}
+  .page{display:none}
+  .page.active{display:block; animation:fade .2s ease}
+  @keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card{
+    background:var(--card); border-radius:16px; padding:16px;
+    margin:0 0 12px; box-shadow:0 2px 10px rgba(29,63,102,.06);
+  }
+  .card h2{margin:0 0 10px; font-size:17px; color:var(--brand); display:flex; align-items:center; gap:8px}
+  .card h2 .tag{font-size:12px; font-weight:500; color:#fff; background:var(--accent);
+    border-radius:999px; padding:2px 9px}
+  .row{display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:none}
+  .row .k{color:var(--muted); font-size:14px; flex:0 0 38%}
+  .row .v{font-weight:600; text-align:right}
+  .big{font-size:26px; font-weight:700; color:var(--brand)}
+  .muted{color:var(--muted); font-size:13px}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .stat{background:#f6f9fd; border-radius:12px; padding:10px 12px}
+  .stat .n{font-size:20px; font-weight:700; color:var(--accent)}
+  .stat .l{font-size:12px; color:var(--muted)}
+  .meal{padding:10px 0; border-bottom:1px dashed var(--line)}
+  .meal:last-child{border-bottom:none}
+  .meal .name{font-weight:600; color:var(--brand)}
+  .meal .items{margin-top:2px}
+  .meal .macros{color:var(--muted); font-size:13px}
+  .pill{display:inline-block; background:#eef4fb; color:#2f6fb3; border-radius:999px;
+    padding:2px 9px; font-size:12px; margin:2px 4px 2px 0}
+  .ex{padding:12px 0; border-bottom:1px dashed var(--line)}
+  .ex:last-child{border-bottom:none}
+  .ex .t{display:flex; justify-content:space-between; gap:8px; font-weight:600}
+  .ex .t .s{color:var(--accent); white-space:nowrap}
+  .ex .meta{font-size:13px; color:var(--muted); margin-top:2px}
+  .ex .cue{font-size:14px; margin-top:4px}
+  .ex .err{font-size:13px; color:#a4453c; margin-top:2px}
+  .dayhead{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px}
+  .dayhead .d{font-weight:700; color:var(--brand)}
+  input,select{
+    width:100%; padding:11px 12px; font-size:16px; border:1px solid var(--line);
+    border-radius:12px; background:#fbfdff; color:var(--ink); appearance:none;
+  }
+  input:focus,select:focus{outline:2px solid #bfd7ef; border-color:var(--accent)}
+  label{display:block; font-size:13px; color:var(--muted); margin:10px 0 4px}
+  .fields{display:grid; grid-template-columns:1fr 1fr; gap:8px 10px}
+  .fields .full{grid-column:1 / -1}
+  .btn{
+    display:block; width:100%; border:none; border-radius:14px; padding:14px;
+    font-size:16px; font-weight:600; background:var(--accent); color:#fff;
+    margin-top:14px; cursor:pointer;
+  }
+  .btn:active{transform:scale(.99); background:#245a94}
+  .btn.ghost{background:#eef4fb; color:var(--accent)}
+  .btn.small{padding:9px; font-size:14px; margin-top:8px}
+  nav{
+    position:fixed; left:0; right:0; bottom:0; display:flex; z-index:20;
+    background:rgba(255,255,255,.96); border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    backdrop-filter:blur(8px);
+  }
+  nav button{
+    flex:1; border:none; background:none; font-size:12px; color:var(--muted);
+    padding:6px 0; display:flex; flex-direction:column; align-items:center; gap:3px;
+    font-family:inherit;
+  }
+  nav button .ic{font-size:19px; line-height:1}
+  nav button.active{color:var(--accent); font-weight:700}
+  .toast{
+    position:fixed; left:50%; bottom:96px; transform:translateX(-50%);
+    background:rgba(29,63,102,.92); color:#fff; padding:10px 18px; border-radius:999px;
+    font-size:14px; opacity:0; transition:opacity .25s; pointer-events:none; z-index:30;
+  }
+  .toast.show{opacity:1}
+  table{width:100%; border-collapse:collapse; font-size:14px}
+  th,td{padding:8px 4px; border-bottom:1px solid var(--line); text-align:left}
+  th{color:var(--muted); font-weight:600; font-size:12px}
+  td.num,th.num{text-align:right}
+  .empty{color:var(--muted); text-align:center; padding:18px 0; font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>健身计划</h1>
+  <div class="sub" id="headSub">身体评估 · 一周饮食 · 三分化 / 六分化</div>
+</header>
+
+<main>
+  <section class="page active" id="page-today"></section>
+  <section class="page" id="page-diet"></section>
+  <section class="page" id="page-train"></section>
+  <section class="page" id="page-log"></section>
+  <section class="page" id="page-me"></section>
+</main>
+
+<nav>
+  <button data-page="today" class="active"><span class="ic">🏠</span>今日</button>
+  <button data-page="diet"><span class="ic">🍚</span>饮食</button>
+  <button data-page="train"><span class="ic">🏋️</span>训练</button>
+  <button data-page="log"><span class="ic">📝</span>记录</button>
+  <button data-page="me"><span class="ic">👤</span>我的</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"foods":[{"name":"鸡胸肉","cat":"protein","kcal":120,"p":22.5,"c":0.0,"f":2.6,"meals":["lunch","dinner"],"max_g":250},{"name":"鸡蛋","cat":"protein","kcal":144,"p":13.3,"c":2.8,"f":8.8,"meals":["breakfast"],"unit_g":50,"max_g":200},{"name":"全脂牛奶","cat":"protein","kcal":65,"p":3.3,"c":4.9,"f":3.6,"meals":["breakfast"],"max_g":400},{"name":"无糖希腊酸奶","cat":"protein","kcal":59,"p":10.0,"c":3.6,"f":0.4,"meals":["breakfast","snack"],"max_g":300},{"name":"乳清蛋白粉","cat":"protein","kcal":400,"p":80.0,"c":8.0,"f":6.0,"meals":["breakfast","snack"],"max_g":60},{"name":"瘦牛肉","cat":"protein","kcal":106,"p":20.2,"c":1.2,"f":2.3,"meals":["lunch","dinner"],"max_g":250},{"name":"去皮鸡腿肉","cat":"protein","kcal":120,"p":19.7,"c":0.0,"f":4.3,"meals":["lunch"],"max_g":250},{"name":"三文鱼","cat":"protein","kcal":139,"p":17.2,"c":0.0,"f":7.8,"meals":["dinner"],"max_g":200},{"name":"虾仁","cat":"protein","kcal":93,"p":18.6,"c":2.8,"f":0.8,"meals":["lunch","dinner"],"max_g":250},{"name":"北豆腐","cat":"protein","kcal":76,"p":8.1,"c":4.2,"f":3.7,"meals":["dinner"],"max_g":300},{"name":"燕麦片","cat":"carb","kcal":379,"p":13.2,"c":67.7,"f":6.5,"meals":["breakfast"],"max_g":100},{"name":"全麦面包","cat":"carb","kcal":247,"p":13.0,"c":41.0,"f":3.4,"meals":["breakfast"],"max_g":120},{"name":"米饭（熟）","cat":"carb","kcal":116,"p":2.6,"c":25.9,"f":0.3,"meals":["lunch","dinner"],"max_g":350},{"name":"糙米饭（熟）","cat":"carb","kcal":111,"p":2.6,"c":23.0,"f":0.9,"meals":["lunch","dinner"],"max_g":350},{"name":"红薯","cat":"carb","kcal":86,"p":1.6,"c":20.1,"f":0.2,"meals":["dinner"],"max_g":400},{"name":"土豆","cat":"carb","kcal":77,"p":2.0,"c":17.0,"f":0.1,"meals":["lunch"],"max_g":350},{"name":"玉米","cat":"carb","kcal":96,"p":3.4,"c":21.0,"f":1.5,"meals":["breakfast","dinner"],"max_g":300},{"name":"香蕉","cat":"carb","kcal":89,"p":1.1,"c":22.8,"f":0.3,"meals":["breakfast","snack"],"max_g":200},{"name":"蓝莓","cat":"carb","kcal":57,"p":0.7,"c":14.5,"f":0.3,"meals":["snack"],"max_g":200},{"name":"西兰花","cat":"veg","kcal":34,"p":2.8,"c":6.6,"f":0.4,"meals":["lunch","dinner"],"max_g":300},{"name":"菠菜","cat":"veg","kcal":23,"p":2.9,"c":3.6,"f":0.4,"meals":["lunch","dinner"],"max_g":300},{"name":"番茄","cat":"veg","kcal":18,"p":0.9,"c":3.9,"f":0.2,"meals":["lunch","dinner"],"max_g":300},{"name":"混合坚果","cat":"fat","kcal":607,"p":20.0,"c":21.0,"f":54.0,"meals":["breakfast","snack"],"max_g":40},{"name":"橄榄油","cat":"fat","kcal":884,"p":0.0,"c":0.0,"f":100.0,"meals":["lunch","dinner"],"max_g":25},{"name":"花生酱","cat":"fat","kcal":588,"p":25.0,"c":20.0,"f":50.0,"meals":["breakfast"],"max_g":30}],"exercises":{"杠铃卧推":{"name":"杠铃卧推","muscle":"胸","scene":["gym"],"equipment":"杠铃+平板卧推凳","level":"compound","cues":["肩胛后收下沉，胸口微微挺起","杠铃下落到乳头连线，前臂垂直地面","双脚踩实，臀部不离凳"],"alt":"哑铃卧推","primary":"胸大肌（中部）","secondary":["三角肌前束","肱三头肌"],"mistakes":["抬臀、弓腰借力","杠铃砸胸、手腕后折"]},"上斜哑铃卧推":{"name":"上斜哑铃卧推","muscle":"胸","scene":["gym"],"equipment":"哑铃+上斜凳（30°）","level":"accessory","cues":["凳面 30° 左右，角度太大变成练肩","哑铃下落到上胸两侧，肘部约 45°","顶端不要用力撞哑铃"],"alt":"上斜俯卧撑","primary":"胸大肌（上部）","secondary":["三角肌前束","肱三头肌"],"mistakes":["角度过大变成练肩","顶端哑铃相撞"]},"双杠臂屈伸":{"name":"双杠臂屈伸","muscle":"胸","scene":["gym"],"equipment":"双杠","level":"accessory","cues":["身体略前倾，重心放在胸","下落到肩略低于肘即可","肩不适就改做器械推胸"],"alt":"凳上臂屈伸","primary":"胸大肌（下部）","secondary":["肱三头肌","三角肌前束"],"mistakes":["下放过深拉伤肩","身体晃动借力"]},"绳索夹胸":{"name":"绳索夹胸","muscle":"胸","scene":["gym"],"equipment":"龙门架+单把手","level":"isolation","cues":["肘微屈并固定，只让大臂画弧","在胸前合拢时停 1 秒","回放要慢，别让配重砸下来"],"alt":"弹力带夹胸","primary":"胸大肌（内侧）","secondary":["三角肌前束"],"mistakes":["手臂反复屈伸变成推胸","回放过快"]},"器械推胸":{"name":"器械推胸","muscle":"胸","scene":["gym"],"equipment":"坐姿推胸机","level":"accessory","cues":["座椅高度让把手与胸线齐平","推出时呼气，回放 2 秒","肩胛始终贴住靠背"],"alt":"哑铃卧推","primary":"胸大肌（中部）","secondary":["三角肌前束","肱三头肌"],"mistakes":[]},"引体向上":{"name":"引体向上","muscle":"背","scene":["gym"],"equipment":"单杠","level":"compound","cues":["先沉肩，再用背把身体拉起来","下巴过杠即可，别甩腿","做不了就先用弹力带辅助"],"alt":"高位下拉","primary":"背阔肌","secondary":["大圆肌","菱形肌","肱二头肌"],"mistakes":["甩腿借力","拉到颈后"]},"高位下拉":{"name":"高位下拉","muscle":"背","scene":["gym"],"equipment":"高位下拉器","level":"compound","cues":["握距略宽于肩，微微后仰","把杆拉到锁骨附近，肘向下","回放时让肩胛充分上提"],"alt":"弹力带下拉","primary":"背阔肌","secondary":["大圆肌","菱形肌","肱二头肌"],"mistakes":["后仰甩重量","用手臂硬拽"]},"杠铃划船":{"name":"杠铃划船","muscle":"背","scene":["gym"],"equipment":"杠铃","level":"compound","cues":["髋部后移，背保持中立","杠铃拉向肚脐，肘贴身","不要用腰甩起来"],"alt":"哑铃单臂划船","primary":"背阔肌、菱形肌","secondary":["斜方肌中下束","肱二头肌"],"mistakes":["弓背、用腰甩","耸肩"]},"坐姿绳索划船":{"name":"坐姿绳索划船","muscle":"背","scene":["gym"],"equipment":"坐姿划船器","level":"accessory","cues":["胸口挺起，先收肩胛再拉手","拉到腹部停 1 秒","回放时不要驼背"],"alt":"弹力带划船","primary":"背阔肌中下部、菱形肌","secondary":["斜方肌中下束","肱二头肌"],"mistakes":["含胸弓背","只动手臂不收肩胛"]},"面拉":{"name":"面拉","muscle":"背","scene":["gym"],"equipment":"龙门架+绳索","level":"isolation","cues":["绳索拉到眼睛高度，双手分开","肘高于手，像拉弓","重量轻一点，感受后束"],"alt":"弹力带面拉","primary":"三角肌后束、肩袖","secondary":["菱形肌","斜方肌中束"],"mistakes":["耸肩、用手臂拉","重量过大"]},"站姿杠铃推举":{"name":"站姿杠铃推举","muscle":"肩","scene":["gym"],"equipment":"杠铃","level":"compound","cues":["核心收紧，肋骨不要外翻","杠铃从锁骨推到头顶正上方","头略后让出杠铃路径"],"alt":"哑铃推举","primary":"三角肌中束、前束","secondary":["肱三头肌","上斜方肌"],"mistakes":["弓背、肋骨外翻","杠铃绕到颈后"]},"哑铃侧平举":{"name":"哑铃侧平举","muscle":"肩","scene":["gym"],"equipment":"哑铃","level":"isolation","cues":["小重量，肘略高于手","抬到与肩平即可，不要耸肩","下放 3 秒，别甩"],"alt":"弹力带侧平举","primary":"三角肌中束","secondary":["斜方肌"],"mistakes":["耸肩、借力甩","抬过肩太多"]},"俯身哑铃飞鸟":{"name":"俯身哑铃飞鸟","muscle":"肩","scene":["gym"],"equipment":"哑铃","level":"isolation","cues":["上身前倾约 45°，背挺直","肘微屈，向两侧打开","想象把水从肩胛骨倒出去"],"alt":"弹力带反向飞鸟","primary":"三角肌后束","secondary":["菱形肌"],"mistakes":["弓背","用手臂甩"]},"绳索肩外旋":{"name":"绳索肩外旋","muscle":"肩","scene":["gym"],"equipment":"龙门架+把手","level":"isolation","cues":["大臂夹紧身体，只转小臂","动作幅度小，重量轻","练肩袖，预防肩痛"],"alt":"弹力带外旋","primary":"肩袖（冈下肌、小圆肌）","secondary":["三角肌后束"],"mistakes":[]},"杠铃深蹲":{"name":"杠铃深蹲","muscle":"腿","scene":["gym"],"equipment":"深蹲架+杠铃","level":"compound","cues":["脚与肩同宽，脚尖略外八","下蹲时膝盖朝脚尖方向","髋部后坐，蹲到大腿平行或略低"],"alt":"高脚杯深蹲","primary":"股四头肌","secondary":["臀大肌","腘绳肌"],"mistakes":["膝盖内扣","弓背、脚跟离地"]},"罗马尼亚硬拉":{"name":"罗马尼亚硬拉","muscle":"腿","scene":["gym"],"equipment":"杠铃","level":"compound","cues":["膝盖微屈固定，靠髋部折叠","杠铃贴腿下滑，背不弓","起身时用臀把髋推出去"],"alt":"哑铃罗马尼亚硬拉","primary":"腘绳肌、臀大肌","secondary":["竖脊肌"],"mistakes":["弓背","杠铃远离身体"]},"腿举":{"name":"腿举","muscle":"腿","scene":["gym"],"equipment":"腿举机","level":"accessory","cues":["脚踩在踏板中上部","下放到膝盖约 90°，腰不离垫","不要锁死膝盖"],"alt":"保加利亚分腿蹲","primary":"股四头肌","secondary":["臀大肌","腘绳肌"],"mistakes":["腰离开靠背","膝盖内扣、锁死膝盖"]},"保加利亚分腿蹲":{"name":"保加利亚分腿蹲","muscle":"腿","scene":["gym","dorm"],"equipment":"哑铃/自重+长凳或椅子","level":"accessory","cues":["后脚搭在凳上，前脚站远一点","下蹲时前膝朝脚尖","重心放在前脚，后脚只做支撑"],"alt":"箭步蹲","primary":"股四头肌、臀大肌","secondary":["腘绳肌"],"mistakes":["前脚太近、膝盖超脚尖太多","身体晃动"]},"坐姿腿弯举":{"name":"坐姿腿弯举","muscle":"腿","scene":["gym"],"equipment":"腿弯举机","level":"isolation","cues":["小腿下压到底停 1 秒","回放慢，不要让配重弹起","脚踝放松，用大腿后侧发力"],"alt":"弹力带腿弯举","primary":"腘绳肌","secondary":["臀大肌"],"mistakes":["配重砸回","抬臀借力"]},"站姿提踵":{"name":"站姿提踵","muscle":"腿","scene":["gym","dorm"],"equipment":"提踵机或台阶","level":"isolation","cues":["前脚掌踩在台阶边缘","下放到小腿有拉伸感","顶端停 1 秒再下"],"alt":"单腿提踵","primary":"腓肠肌","secondary":["比目鱼肌"],"mistakes":["幅度太小","弹震借力"]},"杠铃弯举":{"name":"杠铃弯举","muscle":"手臂","scene":["gym"],"equipment":"杠铃/曲杠","level":"isolation","cues":["肘固定在体侧，别用腰甩","下放 2—3 秒","手腕保持中立"],"alt":"哑铃弯举","primary":"肱二头肌","secondary":["肱肌","肱桡肌"],"mistakes":["用腰甩","肘前后移动"]},"绳索下压":{"name":"绳索下压","muscle":"手臂","scene":["gym"],"equipment":"龙门架+绳索","level":"isolation","cues":["肘夹紧，只动小臂","底端把绳向两侧分开","重量别太大，避免肩前移"],"alt":"弹力带下压","primary":"肱三头肌","secondary":[],"mistakes":["耸肩、肩前移","肘外展"]},"锤式弯举":{"name":"锤式弯举","muscle":"手臂","scene":["gym"],"equipment":"哑铃","level":"isolation","cues":["掌心相对，像握锤子","肘不前后移动","两侧交替，控制节奏"],"alt":"哑铃弯举","primary":"肱肌、肱桡肌","secondary":["肱二头肌"],"mistakes":["身体后仰","动作过快"]},"窄距卧推":{"name":"窄距卧推","muscle":"手臂","scene":["gym"],"equipment":"杠铃+卧推凳","level":"accessory","cues":["握距与肩同宽","肘贴身下放","推起时想着用三头肌"],"alt":"凳上臂屈伸","primary":"肱三头肌","secondary":["胸大肌","三角肌前束"],"mistakes":["握距过窄压手腕","肘外展"]},"悬垂举腿":{"name":"悬垂举腿","muscle":"核心","scene":["gym"],"equipment":"单杠","level":"core","cues":["身体不要晃，先收腹再抬腿","抬到腿与地面平行即可","下放慢，别荡"],"alt":"仰卧举腿","primary":"腹直肌（下部）","secondary":["髂腰肌"],"mistakes":["身体摆动","只抬大腿不卷腹"]},"绳索卷腹":{"name":"绳索卷腹","muscle":"核心","scene":["gym"],"equipment":"龙门架+绳索","level":"core","cues":["跪姿，髋角固定","用腹肌把肘往膝盖带","呼气到底，吸气回放"],"alt":"卷腹","primary":"腹直肌","secondary":["腹斜肌"],"mistakes":["用髋发力","拉到手臂"]},"平板支撑":{"name":"平板支撑","muscle":"核心","scene":["gym","dorm"],"equipment":"瑜伽垫","level":"core","cues":["肘在肩正下方","收紧臀部和腹部，别塌腰","从 30 秒开始，姿势变形就停"],"alt":"死虫式","primary":"腹横肌、腹直肌","secondary":["竖脊肌","臀大肌"],"mistakes":["塌腰翘臀","憋气"]},"标准俯卧撑":{"name":"标准俯卧撑","muscle":"胸","scene":["dorm"],"equipment":"瑜伽垫","level":"compound","cues":["双手略宽于肩，身体成一条线","下放到胸口离地一拳","肘部约 45°，别完全外展"],"alt":"跪姿俯卧撑","primary":"胸大肌","secondary":["肱三头肌","三角肌前束"],"mistakes":["塌腰","肘完全外展"]},"宽距俯卧撑":{"name":"宽距俯卧撑","muscle":"胸","scene":["dorm"],"equipment":"瑜伽垫","level":"accessory","cues":["手比肩宽一掌","重点感受胸外侧","下放慢，推起快"],"alt":"标准俯卧撑","primary":"胸大肌（外侧）","secondary":["三角肌前束"],"mistakes":["手放太宽压肩","下放不到位"]},"下斜俯卧撑":{"name":"下斜俯卧撑","muscle":"胸","scene":["dorm"],"equipment":"床沿/椅子","level":"accessory","cues":["脚垫高，手撑地","身体保持直线","难度大就降低脚的高度"],"alt":"上斜俯卧撑","primary":"胸大肌（上部）","secondary":["肱三头肌"],"mistakes":["塌腰","颈部前伸"]},"弹力带夹胸":{"name":"弹力带夹胸","muscle":"胸","scene":["dorm"],"equipment":"弹力带","level":"isolation","cues":["弹力带绕过后背，双手向前合拢","肘微屈固定","顶端停 1 秒，慢放"],"alt":"哑铃飞鸟","primary":"胸大肌（内侧）","secondary":["三角肌前束"],"mistakes":[]},"弹力带划船":{"name":"弹力带划船","muscle":"背","scene":["dorm"],"equipment":"弹力带","level":"compound","cues":["弹力带踩在脚下或绕门框","先收肩胛，再拉肘向后","身体别后仰"],"alt":"桌边反向划船","primary":"背阔肌、菱形肌","secondary":["肱二头肌"],"mistakes":["身体后仰","耸肩"]},"桌边反向划船":{"name":"桌边反向划船","muscle":"背","scene":["dorm"],"equipment":"结实的桌子","level":"compound","cues":["钻到桌下，手抓桌沿","身体成一条线，胸口拉向桌沿","先确认桌子稳固"],"alt":"弹力带划船","primary":"背阔肌、菱形肌","secondary":["肱二头肌","核心"],"mistakes":["桌子不稳","塌腰"]},"哑铃单臂划船":{"name":"哑铃单臂划船","muscle":"背","scene":["dorm"],"equipment":"哑铃+椅子","level":"accessory","cues":["一手撑椅，背保持水平","哑铃拉向髋部","不要转体借力"],"alt":"弹力带划船","primary":"背阔肌","secondary":["菱形肌","肱二头肌"],"mistakes":["转体借力","耸肩"]},"俯身 Y-T-W":{"name":"俯身 Y-T-W","muscle":"背","scene":["dorm"],"equipment":"自重/轻哑铃","level":"isolation","cues":["上身前倾，手臂分别摆成 Y、T、W","每个字母停 2 秒","动作小，感受肩胛骨"],"alt":"弹力带面拉","primary":"斜方肌中下束、菱形肌","secondary":["三角肌后束"],"mistakes":[]},"弹力带推举":{"name":"弹力带推举","muscle":"肩","scene":["dorm"],"equipment":"弹力带","level":"compound","cues":["脚踩弹力带，双手推到头顶","核心收紧，别塌腰","下放控制 2 秒"],"alt":"哑铃推举","primary":"三角肌前束、中束","secondary":["肱三头肌"],"mistakes":[]},"弹力带侧平举":{"name":"弹力带侧平举","muscle":"肩","scene":["dorm"],"equipment":"弹力带","level":"isolation","cues":["脚踩带子，手向侧面抬","抬到肩高即可","避免耸肩"],"alt":"哑铃侧平举","primary":"三角肌中束","secondary":["斜方肌"],"mistakes":[]},"俯身飞鸟（弹力带）":{"name":"俯身飞鸟（弹力带）","muscle":"肩","scene":["dorm"],"equipment":"弹力带","level":"isolation","cues":["上身前倾，双手向两侧打开","肘微屈，肩胛骨收紧","轻重量、多次数"],"alt":"俯身哑铃飞鸟","primary":"三角肌后束","secondary":["菱形肌"],"mistakes":[]},"自重深蹲":{"name":"自重深蹲","muscle":"腿","scene":["dorm"],"equipment":"自重","level":"compound","cues":["脚与肩同宽，脚尖略外","髋部后坐，膝盖跟脚尖同向","蹲到大腿平行，起身夹臀"],"alt":"高脚杯深蹲","primary":"股四头肌、臀大肌","secondary":["腘绳肌"],"mistakes":["膝盖内扣","脚跟离地"]},"臀桥":{"name":"臀桥","muscle":"腿","scene":["dorm"],"equipment":"瑜伽垫","level":"accessory","cues":["脚踩地，膝盖 90°","用臀把髋顶起，顶端停 1 秒","不要用腰发力"],"alt":"单腿臀桥","primary":"臀大肌","secondary":["腘绳肌"],"mistakes":["用腰顶起","顶端不夹臀"]},"箭步蹲":{"name":"箭步蹲","muscle":"腿","scene":["dorm"],"equipment":"自重/哑铃","level":"accessory","cues":["向前跨一大步，两个膝盖都弯 90°","上身保持直立","前脚发力站回"],"alt":"保加利亚分腿蹲","primary":"股四头肌、臀大肌","secondary":["腘绳肌"],"mistakes":["前膝内扣","身体前倾过多"]},"哑铃弯举":{"name":"哑铃弯举","muscle":"手臂","scene":["dorm"],"equipment":"哑铃","level":"isolation","cues":["肘贴身体，只动小臂","下放慢","不要用肩甩"],"alt":"弹力带弯举","primary":"肱二头肌","secondary":["肱肌"],"mistakes":["甩手臂","肘外展"]},"椅背臂屈伸":{"name":"椅背臂屈伸","muscle":"手臂","scene":["dorm"],"equipment":"椅子","level":"isolation","cues":["手撑椅沿，身体下沉","肘向后弯，不要外展","肩不适就减小幅度"],"alt":"弹力带下压","primary":"肱三头肌","secondary":["三角肌前束"],"mistakes":["肘外展","下放过深压肩"]},"弹力带下压":{"name":"弹力带下压","muscle":"手臂","scene":["dorm"],"equipment":"弹力带","level":"isolation","cues":["弹力带绕高处固定","肘夹紧，向下压","底端停 1 秒"],"alt":"椅背臂屈伸","primary":"肱三头肌","secondary":[],"mistakes":[]},"死虫式":{"name":"死虫式","muscle":"核心","scene":["dorm"],"equipment":"瑜伽垫","level":"core","cues":["仰卧，腰贴地","对侧手脚慢慢伸远","呼气伸出，吸气收回"],"alt":"平板支撑","primary":"腹横肌","secondary":["腹直肌"],"mistakes":["腰离地","憋气"]},"卷腹":{"name":"卷腹","muscle":"核心","scene":["dorm"],"equipment":"瑜伽垫","level":"core","cues":["下巴微收，别用手拉头","只抬起肩胛骨","呼气起，吸气落"],"alt":"绳索卷腹","primary":"腹直肌（上部）","secondary":["腹斜肌"],"mistakes":["用手拉脖子","起身过高"]},"俄罗斯转体":{"name":"俄罗斯转体","muscle":"核心","scene":["dorm"],"equipment":"自重/哑铃","level":"core","cues":["上身后仰约 45°","转体时带动肩膀，不只动手","速度慢，控制住"],"alt":"侧平板支撑","primary":"腹斜肌","secondary":["腹直肌"],"mistakes":["只动手臂","速度过快"]},"坐姿器械推胸":{"name":"坐姿器械推胸","muscle":"胸","scene":["gym"],"level":"compound","equipment":"坐姿推胸机","primary":"胸大肌（胸中部）","secondary":["三角肌前束","肱三头肌"],"cues":["座椅调到把手与乳头平齐，臀、上背、头贴紧靠背","呼气用胸把两个把手向前推，顶峰停 0.5～1 秒","吸气用 2 秒慢慢放回，不让配重砸到底"],"mistakes":["抬臀离椅、弓背","肘关节锁死、耸肩"],"alt":"杠铃卧推"},"上斜器械推胸":{"name":"上斜器械推胸","muscle":"胸","scene":["gym"],"level":"compound","equipment":"上斜推胸机","primary":"胸大肌（上部）","secondary":["三角肌前束","肱三头肌"],"cues":["靠背约 30°，把手对齐锁骨/上胸","背部贴紧，不要脖子前顶","推到顶端挤压上胸，回放控制"],"mistakes":["角度超过 45°，压力跑到肩前束","耸肩"],"alt":"上斜哑铃卧推"},"下斜器械推胸":{"name":"下斜器械推胸","muscle":"胸","scene":["gym"],"level":"accessory","equipment":"下斜推胸机","primary":"胸大肌（下部）","secondary":["三角肌前束","肱三头肌"],"cues":["座椅调低，把手对齐下胸","臀部固定，身体略微下沉","呼气推出，感受胸下沿收紧"],"mistakes":["重量过大导致肩代偿","身体上下滑动"],"alt":"双杠臂屈伸"},"蝴蝶机夹胸":{"name":"蝴蝶机夹胸","muscle":"胸","scene":["gym"],"level":"isolation","equipment":"蝴蝶机（器械飞鸟）","primary":"胸大肌（内侧、胸缝）","secondary":["三角肌前束"],"cues":["转轴与胸齐平，肘保持约 100° 固定","呼气用胸把两个把手夹到一起","吸气慢慢打开，不要拉到肩被过度拉伸"],"mistakes":["手臂伸直、肘不停屈伸（变成推胸）","打开幅度过大拉伤肩"],"alt":"绳索夹胸"},"高位绳索夹胸":{"name":"高位绳索夹胸","muscle":"胸","scene":["gym"],"level":"isolation","equipment":"龙门架 + D 型把手（滑轮最高）","primary":"胸大肌上束、胸内侧","secondary":["三角肌前束"],"cues":["滑轮调最高，站姿微微挺胸","手臂微弯固定，从上向下前方交汇","在胸口位置挤压，慢放回位"],"mistakes":["手臂反复屈伸","身体前后晃动"],"alt":"上斜器械推胸"},"低位绳索夹胸":{"name":"低位绳索夹胸","muscle":"胸","scene":["gym"],"level":"isolation","equipment":"龙门架 + D 型把手（滑轮最低）","primary":"胸大肌下束、胸内侧","secondary":["三角肌前束"],"cues":["滑轮调最低，双脚前后站稳、微微俯身","手臂微弯，由下向前上方合拢","在小腹前交汇，挤压下胸"],"mistakes":["耸肩","用腰发力"],"alt":"下斜器械推胸"},"单臂绳索划船":{"name":"单臂绳索划船","muscle":"背","scene":["gym"],"level":"accessory","equipment":"龙门架 + 单把手（低位）","primary":"单侧背阔肌、菱形肌","secondary":["三角肌后束","肱二头肌"],"cues":["一脚在前，核心收紧，另一手扶器械","把手拉向腰侧，肩胛骨内收","慢放回，感受单侧背部拉长"],"mistakes":["转体借力","耸肩"],"alt":"坐姿绳索划船"},"助力引体向上":{"name":"助力引体向上","muscle":"背","scene":["gym"],"level":"compound","equipment":"助力引体机","primary":"背阔肌、大圆肌","secondary":["斜方肌","肱二头肌","核心"],"cues":["膝盖跪在助力垫上，配重越大助力越大","先沉肩再拉，下巴过杠","慢放到底，不要让身体掉下来"],"mistakes":["靠助力弹起","耸肩"],"alt":"高位下拉"},"直臂下压":{"name":"直臂下压","muscle":"背","scene":["gym"],"level":"isolation","equipment":"龙门架 + 直杆（高位）","primary":"背阔肌","secondary":["大圆肌"],"cues":["滑轮调高，微屈膝、核心收紧","手臂保持微弯固定，把杆压到大腿前侧","感受背阔收紧，慢放回"],"mistakes":["肘关节屈伸（变成练三头）","弓背"],"alt":"高位下拉"},"坐姿背伸展":{"name":"坐姿背伸展","muscle":"背","scene":["gym"],"level":"accessory","equipment":"山羊凳 / 固定背伸机","primary":"竖脊肌（下背）","secondary":["臀大肌","腘绳肌"],"cues":["髋部卡在软垫上，小腿固定，双手抱胸","吸气缓慢前俯，呼气用下背抬回中立位","不要过度后仰"],"mistakes":["抬得过高、腰部过度后伸","用惯性甩起"],"alt":"臀桥"},"坐姿器械肩推":{"name":"坐姿器械肩推","muscle":"肩","scene":["gym"],"level":"compound","equipment":"坐姿推举机","primary":"三角肌中束","secondary":["三角肌前束","肱三头肌","上斜方肌"],"cues":["座椅调到把手与耳朵/肩同高，背贴靠背","垂直向上推，肘不锁死","吸气缓慢下放，不要耸肩"],"mistakes":["弓背借力","向前推变成胸推"],"alt":"站姿杠铃推举"},"器械侧平举":{"name":"器械侧平举","muscle":"肩","scene":["gym"],"level":"isolation","equipment":"固定侧平举机","primary":"三角肌中束","secondary":["斜方肌"],"cues":["坐好，手臂微屈固定在托垫上","用肩把把手抬到与地面平行","吸气慢放，不要砸回去"],"mistakes":["耸肩用斜方肌代偿","抬过肩太高"],"alt":"哑铃侧平举"},"器械前平举":{"name":"器械前平举","muscle":"肩","scene":["gym"],"level":"isolation","equipment":"固定前平举机","primary":"三角肌前束","secondary":[],"cues":["坐姿握住把手，手臂微屈","向前抬到与地面平行","慢放回"],"mistakes":["身体后仰借力","抬过高"],"alt":"站姿杠铃推举"},"反向飞鸟器械":{"name":"反向飞鸟器械","muscle":"肩","scene":["gym"],"level":"isolation","equipment":"反向飞鸟机","primary":"三角肌后束","secondary":["菱形肌","斜方肌中下束"],"cues":["面向器械坐，胸口贴前垫","手臂微屈，向两侧后方拉开","顶峰夹紧肩胛骨，慢放"],"mistakes":["耸肩用上斜方","用手臂甩"],"alt":"面拉"},"绳索侧平举":{"name":"绳索侧平举","muscle":"肩","scene":["gym"],"level":"isolation","equipment":"龙门架 + 单把手（低位）","primary":"三角肌中束","secondary":["斜方肌"],"cues":["滑轮调低，单手握把，身体微微侧倾","手臂微屈，向上抬到水平","慢放，保持张力"],"mistakes":["耸肩","借身体摆动"],"alt":"器械侧平举"},"哈克深蹲":{"name":"哈克深蹲","muscle":"腿","scene":["gym"],"level":"compound","equipment":"哈克深蹲机","primary":"股四头肌","secondary":["臀大肌","腘绳肌"],"cues":["背贴靠垫，肩顶肩垫，双脚踩踏板","吸气屈膝下蹲，膝盖朝脚尖","呼气蹬起，膝不锁死"],"mistakes":["脚跟离地","膝盖内扣"],"alt":"腿举"},"腿屈伸":{"name":"腿屈伸","muscle":"腿","scene":["gym"],"level":"isolation","equipment":"坐姿腿屈伸机","primary":"股四头肌","secondary":["髋屈肌"],"cues":["膝盖对齐转轴，小腿垫在软垫下","呼气伸直小腿，顶峰停 1 秒","吸气极慢下放，不要砸"],"mistakes":["甩小腿借力","重量过大压膝关节"],"alt":"腿举"},"髋外展":{"name":"髋外展","muscle":"腿","scene":["gym"],"level":"isolation","equipment":"坐姿髋外展机","primary":"臀中肌、臀大肌上部","secondary":[],"cues":["坐好，膝盖卡在软垫内侧","呼气双腿向外打开，挤臀部外侧","吸气慢慢合拢"],"mistakes":["身体前倾借力","幅度过大"],"alt":"弹力带侧步"},"髋内收":{"name":"髋内收","muscle":"腿","scene":["gym"],"level":"isolation","equipment":"坐姿髋内收机","primary":"大腿内收肌群","secondary":[],"cues":["双腿分开抵住软垫","呼气向内夹紧，挤压大腿内侧","缓慢打开"],"mistakes":["用惯性夹","幅度过大"],"alt":"箭步蹲"},"臀推器械":{"name":"臀推器械","muscle":"腿","scene":["gym"],"level":"accessory","equipment":"固定臀推机","primary":"臀大肌","secondary":["腘绳肌","股四头肌"],"cues":["上背靠软垫，脚踩踏板","呼气顶髋，身体成一条直线，顶端夹臀","吸气慢放，不要塌腰"],"mistakes":["用腰顶","顶端不夹臀"],"alt":"臀桥"},"坐姿提踵":{"name":"坐姿提踵","muscle":"腿","scene":["gym"],"level":"isolation","equipment":"坐姿提踵机","primary":"比目鱼肌","secondary":[],"cues":["膝盖顶住软垫，前脚掌踩踏板","呼气踮起，顶峰停 1 秒","吸气下放，脚跟低于踏板拉伸"],"mistakes":["幅度太小","弹震"],"alt":"站姿提踵"}},"sets":{"compound":[4,"8-12",120],"accessory":[3,"10-12",90],"isolation":[3,"12-15",60],"core":[3,"30-45 秒",45]},"splits":{"basic_gym":{"胸":["坐姿器械推胸","上斜器械推胸","蝴蝶机夹胸","高位绳索夹胸"],"背":["高位下拉","坐姿绳索划船","单臂绳索划船","直臂下压","面拉"],"腿":["哈克深蹲","腿举","腿屈伸","坐姿腿弯举","站姿提踵"]},"basic_dorm":{"胸":["标准俯卧撑","宽距俯卧撑","下斜俯卧撑","弹力带夹胸"],"背":["弹力带划船","桌边反向划船","哑铃单臂划船","俯身 Y-T-W"],"腿":["自重深蹲","保加利亚分腿蹲","臀桥","站姿提踵"]},"adv_gym":{"胸":["坐姿器械推胸","上斜器械推胸","下斜器械推胸","蝴蝶机夹胸","高位绳索夹胸","低位绳索夹胸"],"背":["高位下拉","坐姿绳索划船","单臂绳索划船","直臂下压","助力引体向上","面拉"],"肩":["坐姿器械肩推","器械侧平举","反向飞鸟器械","面拉"],"腿":["哈克深蹲","腿举","腿屈伸","坐姿腿弯举","髋外展","站姿提踵"],"手臂":["杠铃弯举","绳索下压","锤式弯举","窄距卧推"],"核心":["悬垂举腿","绳索卷腹","平板支撑"]},"adv_dorm":{"胸":["标准俯卧撑","宽距俯卧撑","下斜俯卧撑","弹力带夹胸"],"背":["弹力带划船","桌边反向划船","哑铃单臂划船","俯身 Y-T-W"],"肩":["弹力带推举","弹力带侧平举","俯身飞鸟（弹力带）"],"腿":["自重深蹲","保加利亚分腿蹲","臀桥","箭步蹲","站姿提踵"],"手臂":["哑铃弯举","椅背臂屈伸","弹力带下压"],"核心":["平板支撑","死虫式","卷腹","俄罗斯转体"]},"fat_gym":{"上肢":["杠铃卧推","引体向上","站姿杠铃推举","杠铃弯举"],"下肢":["杠铃深蹲","罗马尼亚硬拉","腿举","站姿提踵"],"全身循环":["标准俯卧撑","自重深蹲","弹力带划船","卷腹"],"有氧 + 核心":["平板支撑","死虫式","俄罗斯转体"]},"fat_dorm":{"上肢":["标准俯卧撑","弹力带划船","弹力带推举","哑铃弯举"],"下肢":["自重深蹲","臀桥","箭步蹲","站姿提踵"],"全身循环":["标准俯卧撑","自重深蹲","弹力带划船","卷腹"],"有氧 + 核心":["平板支撑","死虫式","俄罗斯转体"]}}};
+const FOODS = DATA.foods, EX = DATA.exercises, SETS = DATA.sets, SPLITS = DATA.splits;
+const WEEKDAYS = ["周一","周二","周三","周四","周五","周六","周日"];
+const MEALS = ["breakfast","lunch","dinner","snack"];
+const MEAL_NAME = {breakfast:"早餐",lunch:"午餐",dinner:"晚餐",snack:"加餐"};
+const SHARES = {breakfast:.25,lunch:.32,dinner:.31,snack:.12};
+const ACTIVITY = {久坐:1.2,轻度:1.375,中等:1.55,高:1.725,极高:1.9};
+const GOAL_ADJ = {增肌:1.12,减脂:.82,维持:1.0};
+const PROTEIN = {增肌:2.0,减脂:2.2,维持:1.6};
+const FAT = {增肌:.9,减脂:.8,维持:.8};
+
+let S = load();
+function load(){
+  try{
+    const raw = localStorage.getItem("fitplan");
+    if(raw) return Object.assign(defaults(), JSON.parse(raw));
+  }catch(e){}
+  return defaults();
+}
+function defaults(){
+  return {profile:{name:"同学",sex:"男",age:20,height:175,weight:70,body_fat:18,muscle:31,
+    goal:"增肌",activity:"中等",scene:"健身房",schedule:"周一,周三,周五",
+    start_time:"19:00",session_min:75,experience:"新手"}, logs:[]};
+}
+function save(){
+  S.updatedAt = new Date().toISOString();
+  localStorage.setItem("fitplan", JSON.stringify(S));
+  scheduleAutoPush();
+}
+function p(){ return S.profile; }
+
+/* ---------------- 云同步（Supabase） ---------------- */
+const SYNC_CFG = "fitplan_sync";
+function syncCfg(){
+  try { return JSON.parse(localStorage.getItem(SYNC_CFG) || "{}"); } catch(e){ return {}; }
+}
+function setSyncCfg(cfg){ localStorage.setItem(SYNC_CFG, JSON.stringify(cfg)); }
+function syncReady(){ const c = syncCfg(); return !!(c.url && c.key && c.code); }
+function newCode(){ return Math.random().toString(36).slice(2,8).toUpperCase(); }
+function payload(){
+  return {profile:S.profile, logs:S.logs, phase:S.phase||"basic", updatedAt:new Date().toISOString()};
+}
+async function cloudPush(silent){
+  const c = syncCfg();
+  if(!syncReady()){ if(!silent) toast("先填同步设置并保存"); return false; }
+  try{
+    const res = await fetch(c.url.replace(/\/$/,"") + "/rest/v1/fitness_sync", {
+      method:"POST",
+      headers:{"apikey":c.key, "Authorization":"Bearer "+c.key,
+               "Content-Type":"application/json",
+               "Prefer":"resolution=merge-duplicates,return=minimal"},
+      body: JSON.stringify({code:c.code, data:payload(), updated_at:new Date().toISOString()})
+    });
+    if(!res.ok) throw new Error(await res.text());
+    if(!silent) toast("已上传到云端");
+    setSyncStatus("上次上传：" + new Date().toLocaleTimeString());
+    return true;
+  }catch(e){
+    if(!silent) toast("上传失败：" + String(e.message).slice(0,40));
+    setSyncStatus("上传失败：" + String(e.message).slice(0,80));
+    return false;
+  }
+}
+async function cloudPull(silent){
+  const c = syncCfg();
+  if(!syncReady()){ if(!silent) toast("先填同步设置并保存"); return false; }
+  try{
+    const url = c.url.replace(/\/$/,"") + "/rest/v1/fitness_sync?code=eq."
+      + encodeURIComponent(c.code) + "&select=data,updated_at";
+    const res = await fetch(url, {headers:{"apikey":c.key, "Authorization":"Bearer "+c.key}});
+    if(!res.ok) throw new Error(await res.text());
+    const rows = await res.json();
+    if(!rows.length){ if(!silent) toast("云端还没有数据，先上传一次"); return false; }
+    const remote = rows[0].data || {};
+    const localTime = S.updatedAt || "";
+    const remoteTime = remote.updatedAt || rows[0].updated_at || "";
+    if(!silent && !confirm(`云端数据：${String(remoteTime).slice(0,19)}\n本机数据：${String(localTime).slice(0,19)}\n\n用云端覆盖本机？`)) return false;
+    if(silent && !(remoteTime > localTime)) return false;
+    S.profile = remote.profile || S.profile;
+    S.logs = remote.logs || [];
+    S.phase = remote.phase || "basic";
+    S.updatedAt = remoteTime;
+    localStorage.setItem("fitplan", JSON.stringify(S));
+    renderAll();
+    setSyncStatus("上次同步：" + new Date().toLocaleTimeString());
+    if(!silent) toast("已从云端恢复");
+    return true;
+  }catch(e){
+    if(!silent) toast("下载失败：" + String(e.message).slice(0,40));
+    setSyncStatus("下载失败：" + String(e.message).slice(0,80));
+    return false;
+  }
+}
+let pushTimer = null;
+function scheduleAutoPush(){
+  const c = syncCfg();
+  if(!c.auto || !syncReady()) return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(()=>cloudPush(true), 1500);
+}
+function setSyncStatus(text){
+  const el = document.getElementById("syncStatus");
+  if(el) el.textContent = text;
+}
+function saveSyncSettings(){
+  const cfg = {
+    code: (document.getElementById("syncCode").value || "").trim().toUpperCase(),
+    url: document.getElementById("syncUrl").value.trim(),
+    key: document.getElementById("syncKey").value.trim(),
+    auto: document.getElementById("syncAuto").checked
+  };
+  if(!cfg.code){ toast("先填同步码"); return; }
+  setSyncCfg(cfg);
+  toast("同步设置已保存");
+  setSyncStatus("已保存设置");
+  if(cfg.auto) cloudPull(true);
+}
+function exportBackup(){
+  const blob = new Blob([JSON.stringify(S, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "健身计划备份-" + new Date().toISOString().slice(0,10) + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast("已导出备份文件");
+}
+function importBackup(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const data = JSON.parse(reader.result);
+      if(!data.profile) throw new Error("文件里没有档案");
+      S = Object.assign(defaults(), data);
+      save(); renderAll(); toast("已导入备份");
+    }catch(e){ toast("导入失败：" + e.message); }
+  };
+  reader.readAsText(file);
+}
+
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._timer); t._timer = setTimeout(()=>t.classList.remove("show"), 1600);
+}
+function n(v, d=0){ return Number(v).toFixed(d); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+/* ---------------- 身体评估 ---------------- */
+function assess(){
+  const q = p();
+  const h = q.height/100;
+  const bmr = 10*q.weight + 6.25*q.height - 5*q.age + (q.sex==="男" ? 5 : -161);
+  const tdee = bmr * ACTIVITY[q.activity];
+  const kcal = Math.round(Math.max(tdee*GOAL_ADJ[q.goal], bmr*1.05)/10)*10;
+  const protein = Math.round(PROTEIN[q.goal]*q.weight);
+  const fat = Math.round(FAT[q.goal]*q.weight);
+  const carb = Math.max(0, Math.round((kcal - protein*4 - fat*9)/4));
+  const lean = q.weight*(1-q.body_fat/100);
+  const ffmi = lean/(h*h), nffmi = ffmi + 6.1*(1.8-h);
+  return {bmr:Math.round(bmr), tdee:Math.round(tdee), kcal, protein, fat, carb,
+    bmi:(q.weight/(h*h)).toFixed(1), lean:lean.toFixed(1), ffmi:nffmi.toFixed(1),
+    fiber:Math.round(kcal/1000*14), water:Math.round(q.weight*35)};
+}
+
+/* ---------------- 配餐 ---------------- */
+const round5 = v => Math.round(v/5)*5;
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+function pool(meal, cat){ return FOODS.filter(f=>f.cat===cat && f.meals.includes(meal)); }
+function pick(arr, i){ return arr[((i%arr.length)+arr.length)%arr.length]; }
+function take(arr, idx, target, macro, items, minG){
+  if(target<=0) return 0;
+  const used = new Set(items.map(i=>i.food.name));
+  for(let k=0;k<arr.length;k++){
+    const food = arr[(idx+k)%arr.length];
+    if(used.has(food.name)) continue;
+    const per = food[macro]/100;
+    if(per<=0) continue;
+    let g = target/per;
+    if(food.unit_g) g = Math.max(food.unit_g, Math.round(g/food.unit_g)*food.unit_g);
+    g = round5(Math.min(g, food.max_g||300));
+    if(g < (minG||20)) return 0;
+    items.push({food, grams:g});
+    return food[macro]*g/100;
+  }
+  return 0;
+}
+function buildMeal(meal, tp, tc, tf, day, slot){
+  const items = [];
+  const proteins = pool(meal,"protein"), carbs = pool(meal,"carb");
+  const prot = pick(proteins, day*2+slot), carb = pick(carbs, day+slot);
+  const veg = (meal==="lunch"||meal==="dinner") ? pick(pool(meal,"veg"), day%3) : null;
+  const vegP = veg ? veg.p*150/100 : 0, vegC = veg ? veg.c*150/100 : 0;
+  let x = Math.min(prot.max_g||300, Math.max(20, tp/(prot.p/100)));
+  let y = Math.min(carb.max_g||300, Math.max(20, tc/(carb.c/100)));
+  for(let i=0;i<6;i++){
+    x = round5(Math.min(x, prot.max_g||300));
+    y = round5(Math.min(y, carb.max_g||300));
+    const pTot = x*prot.p/100 + y*carb.p/100 + vegP;
+    const cTot = x*prot.c/100 + y*carb.c/100 + vegC;
+    if(pTot > tp+4 && prot.p>0) x = (tp - y*carb.p/100 - vegP)/(prot.p/100);
+    if(cTot > tc+6 && carb.c>0) y = (tc - x*prot.c/100 - vegC)/(carb.c/100);
+    x = clamp(x, 0, prot.max_g||300); y = clamp(y, 0, carb.max_g||300);
+  }
+  if(x>=20) items.push({food:prot, grams:x});
+  if(y>=20) items.push({food:carb, grams:y});
+  const pNow = items.reduce((s,i)=>s+i.food.p*i.grams/100,0)+vegP;
+  const cNow = items.reduce((s,i)=>s+i.food.c*i.grams/100,0)+vegC;
+  if(tp-pNow>10) take(proteins, day*2+slot+1, tp-pNow, "p", items, 20);
+  if(tc-cNow>25){
+    const low = carbs.slice().sort((a,b)=>(a.p/Math.max(a.c,1))-(b.p/Math.max(b.c,1)));
+    take(low, 0, tc-cNow, "c", items, 20);
+  }
+  if(veg) items.push({food:veg, grams:150});
+  const fatNow = items.reduce((s,i)=>s+i.food.f*i.grams/100,0);
+  if(tf-fatNow>3) take(pool(meal,"fat"), day+slot, tf-fatNow, "f", items, 5);
+  return {key:meal, items};
+}
+function totals(meal){
+  return meal.items.reduce((a,i)=>({
+    kcal:a.kcal+i.food.kcal*i.grams/100,
+    p:a.p+i.food.p*i.grams/100,
+    c:a.c+i.food.c*i.grams/100,
+    f:a.f+i.food.f*i.grams/100}),{kcal:0,p:0,c:0,f:0});
+}
+function buildDay(idx){
+  const a = assess();
+  if(idx===6) return {index:idx, weekday:WEEKDAYS[idx], cheat:true, meals:[]};
+  const meals = MEALS.map((m,slot)=>buildMeal(m, a.protein*SHARES[m], a.carb*SHARES[m], a.fat*SHARES[m], idx, slot));
+  return {index:idx, weekday:WEEKDAYS[idx], cheat:false, meals};
+}
+function dayTotals(day){
+  const t = {kcal:0,p:0,c:0,f:0};
+  day.meals.forEach(m=>{ const x=totals(m); t.kcal+=x.kcal; t.p+=x.p; t.c+=x.c; t.f+=x.f; });
+  return t;
+}
+
+/* ---------------- 训练 ---------------- */
+function schedule(){
+  const list = String(p().schedule||"").split(/[,，、\s]+/).filter(d=>WEEKDAYS.includes(d));
+  return list.length ? list : ["周一","周三","周五"];
+}
+function endTime(start, minutes){
+  const [h,m] = start.split(":").map(Number);
+  const t = h*60+m+minutes;
+  return String(Math.floor(t/60)%24).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
+}
+function buildPlan(phase){
+  const gym = p().scene==="健身房";
+  let mapping, focuses, title;
+  if(p().goal==="减脂" && phase==="basic"){
+    mapping = gym?SPLITS.fat_gym:SPLITS.fat_dorm;
+    focuses = ["上肢","下肢","全身循环","有氧 + 核心"]; title="减脂期训练计划（四分化）";
+  }else if(phase==="advanced"){
+    mapping = gym?SPLITS.adv_gym:SPLITS.adv_dorm;
+    focuses = ["胸","背","肩","腿","手臂","核心"]; title="增肌期训练计划（六分化）";
+  }else{
+    mapping = gym?SPLITS.basic_gym:SPLITS.basic_dorm;
+    focuses = ["胸","背","腿"]; title="增肌期训练计划（三分化）";
+  }
+  const days = schedule();
+  if (days.length < focuses.length) focuses = focuses.slice(0, days.length);
+  const list = focuses.map((focus,i)=>{
+    const ex = mapping[focus].map(name=>EX[name]).filter(Boolean).map(e=>{
+      const [sets,reps,rest] = SETS[e.level];
+      return {name:e.name, sets, reps, rest, equipment:e.equipment, primary:e.primary,
+        secondary:e.secondary||[], cues:e.cues||[], mistakes:e.mistakes||[]};
+    });
+    return {weekday:days[i%days.length], focus, time:p().start_time+"-"+endTime(p().start_time, p().session_min),
+      minutes:p().session_min, ex};
+  });
+  return {title, days:list};
+}
+
+/* ---------------- 渲染 ---------------- */
+function renderToday(){
+  const today = new Date();
+  const idx = (today.getDay()+6)%7;
+  const a = assess();
+  const day = buildDay(idx);
+  const plan = buildPlan("basic");
+  const train = plan.days.find(d=>d.weekday===WEEKDAYS[idx]);
+  const t = dayTotals(day);
+
+  let html = `<div class="card">
+    <h2>今日方案<span class="tag">${WEEKDAYS[idx]}</span></h2>
+    <div class="big">${a.kcal} kcal</div>
+    <div class="muted">蛋白 ${a.protein} g · 脂肪 ${a.fat} g · 碳水 ${a.carb} g</div>
+  </div>`;
+
+  html += `<div class="card"><h2>今天吃什么</h2>`;
+  if(day.cheat){
+    html += `<div class="muted">今天放纵餐：三餐正常吃，蛋白质仍有 1.2～1.5 g/kg，别吃到撑。</div>`;
+  }else{
+    day.meals.forEach(m=>{
+      const mt = totals(m);
+      html += `<div class="meal">
+        <div class="name">${MEAL_NAME[m.key]}</div>
+        <div class="items">${m.items.map(i=>esc(i.food.name)+" "+i.grams+"g").join("、")}</div>
+        <div class="macros">${Math.round(mt.kcal)} kcal｜蛋白 ${Math.round(mt.p)}g｜碳水 ${Math.round(mt.c)}g｜脂肪 ${Math.round(mt.f)}g</div>
+      </div>`;
+    });
+    html += `<div class="row"><span class="k">合计</span><span class="v">${Math.round(t.kcal)} kcal</span></div>`;
+  }
+  html += `</div>`;
+
+  html += `<div class="card"><h2>今天练什么</h2>`;
+  if(!train){
+    html += `<div class="muted">今天休息：快走 20～30 分钟或拉伸 10 分钟；睡眠 7～9 小时，蛋白质照常吃。</div>`;
+  }else{
+    html += `<div class="muted">${train.focus}｜${train.time}｜约 ${train.minutes} 分钟</div>`;
+    train.ex.forEach((e,i)=>{
+      html += `<div class="ex">
+        <div class="t"><span>${i+1}. ${esc(e.name)}</span><span class="s">${e.sets}×${e.reps}</span></div>
+        <div class="meta">${esc(e.equipment)}</div>
+        <div class="cue">主练：${esc(e.primary)}${e.secondary.length?"｜辅助："+e.secondary.map(esc).join("、"):""}</div>
+        <div class="cue">${e.cues.map(esc).join("；")}</div>
+        ${e.mistakes.length?`<div class="err">易错：${e.mistakes.map(esc).join("；")}</div>`:""}
+      </div>`;
+    });
+  }
+  html += `</div>`;
+  document.getElementById("page-today").innerHTML = html;
+}
+
+function renderDiet(){
+  const a = assess();
+  let html = `<div class="card"><h2>一周饮食</h2>
+    <div class="muted">每日 ${a.kcal} kcal · 蛋白 ${a.protein}g · 碳水 ${a.carb}g · 脂肪 ${a.fat}g；周日放纵餐</div></div>`;
+  for(let d=0; d<7; d++){
+    const day = buildDay(d);
+    const t = dayTotals(day);
+    html += `<div class="card"><div class="dayhead"><span class="d">${day.weekday}</span>
+      <span class="muted">${day.cheat?"放纵餐":Math.round(t.kcal)+" kcal"}</span></div>`;
+    if(day.cheat){
+      html += `<div class="muted">今天不做饮食要求。</div>`;
+    }else{
+      day.meals.forEach(m=>{
+        const mt = totals(m);
+        html += `<div class="meal"><div class="name">${MEAL_NAME[m.key]}</div>
+          <div class="items">${m.items.map(i=>esc(i.food.name)+" "+i.grams+"g").join("、")}</div>
+          <div class="macros">${Math.round(mt.kcal)} kcal｜蛋白 ${Math.round(mt.p)}g</div></div>`;
+      });
+    }
+    html += `</div>`;
+  }
+  document.getElementById("page-diet").innerHTML = html;
+}
+
+function renderTrain(){
+  const phase = S.phase || "basic";
+  const plan = buildPlan(phase);
+  let html = `<div class="card"><h2>训练计划<span class="tag">${phase==="advanced"?"六分化":"三分化"}</span></h2>
+    <div class="muted">每周 ${plan.days.length} 练：${plan.days.map(d=>d.weekday).join("、")}｜单次约 ${p().session_min} 分钟</div>
+    <button class="btn ghost small" onclick="togglePhase()">切换到${phase==="advanced"?"三分化（基础）":"六分化（进阶）"}</button></div>`;
+  plan.days.forEach(day=>{
+    html += `<div class="card"><div class="dayhead"><span class="d">${day.weekday}　${day.focus}</span>
+      <span class="muted">${day.time}</span></div>`;
+    day.ex.forEach((e,i)=>{
+      html += `<div class="ex">
+        <div class="t"><span>${i+1}. ${esc(e.name)}</span><span class="s">${e.sets}×${e.reps}</span></div>
+        <div class="meta">${esc(e.equipment)}｜组间 ${e.rest}s</div>
+        <div class="cue">主练：${esc(e.primary)}${e.secondary.length?"｜辅助："+e.secondary.map(esc).join("、"):""}</div>
+        <div class="cue">${e.cues.map(esc).join("；")}</div>
+        ${e.mistakes.length?`<div class="err">易错：${e.mistakes.map(esc).join("；")}</div>`:""}
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById("page-train").innerHTML = html;
+}
+function togglePhase(){
+  S.phase = (S.phase==="advanced") ? "basic" : "advanced";
+  save(); renderTrain();
+}
+
+function renderLog(){
+  const today = new Date().toISOString().slice(0,10);
+  const names = [...new Set(buildPlan("basic").days.flatMap(d=>d.ex.map(e=>e.name)))];
+  const todayLogs = S.logs.filter(l=>l.date===today);
+  let html = `<div class="card"><h2>记一组</h2>
+    <label>日期</label><input id="logDate" type="date" value="${today}">
+    <label>动作</label><input id="logEx" list="exList" value="${esc(names[0]||"")}">
+    <datalist id="exList">${names.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
+    <div class="fields">
+      <div><label>重量 kg</label><input id="logW" type="number" inputmode="decimal" value="60"></div>
+      <div><label>次数</label><input id="logR" type="number" inputmode="numeric" value="10"></div>
+      <div><label>组数</label><input id="logS" type="number" inputmode="numeric" value="1"></div>
+    </div>
+    <button class="btn" onclick="addLog()">添加记录</button></div>`;
+
+  html += `<div class="card"><h2>今天（${today}）</h2>`;
+  if(!todayLogs.length) html += `<div class="empty">还没有记录</div>`;
+  else{
+    html += `<table><tr><th>动作</th><th class="num">组</th><th class="num">重量</th><th class="num">次数</th></tr>`;
+    todayLogs.forEach(l=>{ html += `<tr><td>${esc(l.ex)}</td><td class="num">${l.set}</td><td class="num">${l.w}</td><td class="num">${l.r}</td></tr>`; });
+    html += `</table>`;
+    const vol = todayLogs.reduce((s,l)=>s+l.w*l.r,0);
+    html += `<div class="row"><span class="k">总容量</span><span class="v">${Math.round(vol)} kg</span></div>`;
+  }
+  html += `</div>`;
+
+  const days = [...new Set(S.logs.map(l=>l.date))].sort().reverse().slice(0,7);
+  if(days.length){
+    html += `<div class="card"><h2>最近训练</h2><table><tr><th>日期</th><th class="num">组数</th><th class="num">容量</th></tr>`;
+    days.forEach(d=>{
+      const rows = S.logs.filter(l=>l.date===d);
+      html += `<tr><td>${d}</td><td class="num">${rows.length}</td><td class="num">${Math.round(rows.reduce((s,l)=>s+l.w*l.r,0))}</td></tr>`;
+    });
+    html += `</table><button class="btn ghost small" onclick="clearLogs()">清空全部记录</button></div>`;
+  }
+  document.getElementById("page-log").innerHTML = html;
+}
+function addLog(){
+  const date = document.getElementById("logDate").value;
+  const ex = document.getElementById("logEx").value.trim();
+  const w = parseFloat(document.getElementById("logW").value);
+  const r = parseInt(document.getElementById("logR").value,10);
+  const sets = parseInt(document.getElementById("logS").value,10) || 1;
+  if(!date || !ex || !(w>=0) || !(r>0)){ toast("日期、动作、重量、次数都要填"); return; }
+  for(let i=0;i<sets;i++){
+    const same = S.logs.filter(l=>l.date===date && l.ex===ex).length;
+    S.logs.push({date, ex, set:same+1, w, r});
+  }
+  save(); renderLog(); toast("已记录 "+sets+" 组");
+}
+function clearLogs(){
+  if(!confirm("确定清空全部训练记录？")) return;
+  S.logs = []; save(); renderLog(); toast("已清空");
+}
+
+function renderMe(){
+  const q = p();
+  let html = `<div class="card"><h2>个人档案</h2>
+    <label>姓名</label><input id="f_name" value="${esc(q.name)}">
+    <div class="fields">
+      <div><label>性别</label><select id="f_sex"><option ${q.sex==="男"?"selected":""}>男</option><option ${q.sex==="女"?"selected":""}>女</option></select></div>
+      <div><label>年龄</label><input id="f_age" type="number" value="${q.age}"></div>
+      <div><label>身高 cm</label><input id="f_height" type="number" value="${q.height}"></div>
+      <div><label>体重 kg</label><input id="f_weight" type="number" step="0.1" value="${q.weight}"></div>
+      <div><label>体脂率 %</label><input id="f_bf" type="number" step="0.1" value="${q.body_fat}"></div>
+      <div><label>肌肉量 kg</label><input id="f_muscle" type="number" step="0.1" value="${q.muscle}"></div>
+      <div><label>目标</label><select id="f_goal">${["增肌","减脂","维持"].map(x=>`<option ${q.goal===x?"selected":""}>${x}</option>`).join("")}</select></div>
+      <div><label>活动水平</label><select id="f_act">${Object.keys(ACTIVITY).map(x=>`<option ${q.activity===x?"selected":""}>${x}</option>`).join("")}</select></div>
+      <div><label>场景</label><select id="f_scene"><option ${q.scene==="健身房"?"selected":""}>健身房</option><option ${q.scene==="寝室"?"selected":""}>寝室</option></select></div>
+      <div><label>训练经验</label><select id="f_exp">${["新手","有基础","进阶"].map(x=>`<option ${q.experience===x?"selected":""}>${x}</option>`).join("")}</select></div>
+      <div class="full"><label>训练日（如 周二,周四,周五）</label><input id="f_sch" value="${esc(q.schedule)}"></div>
+      <div><label>开始时间</label><input id="f_time" type="time" value="${q.start_time}"></div>
+      <div><label>单次分钟</label><input id="f_min" type="number" value="${q.session_min}"></div>
+    </div>
+    <button class="btn" onclick="saveProfile()">保存档案</button>
+    <button class="btn ghost small" onclick="resetAll()">恢复默认</button></div>`;
+
+  const a = assess();
+  html += `<div class="card"><h2>身体评估</h2>
+    <div class="grid2">
+      <div class="stat"><div class="n">${a.bmi}</div><div class="l">BMI</div></div>
+      <div class="stat"><div class="n">${a.tdee}</div><div class="l">TDEE kcal</div></div>
+      <div class="stat"><div class="n">${a.ffmi}</div><div class="l">FFMI</div></div>
+      <div class="stat"><div class="n">${a.lean}</div><div class="l">去脂体重 kg</div></div>
+    </div>
+    <div class="row"><span class="k">基础代谢</span><span class="v">${a.bmr} kcal</span></div>
+    <div class="row"><span class="k">目标热量</span><span class="v">${a.kcal} kcal</span></div>
+    <div class="row"><span class="k">蛋白 / 脂肪 / 碳水</span><span class="v">${a.protein} / ${a.fat} / ${a.carb} g</span></div>
+    <div class="row"><span class="k">纤维 / 水</span><span class="v">${a.fiber} g / ${a.water} ml</span></div>
+  </div>`;
+  const c = syncCfg();
+  html += `<div class="card"><h2>云同步<span class="tag">可选</span></h2>
+    <div class="muted">在 Supabase 建好表和策略后填这三项；同步码相当于密码，两台设备填一样的码即可同步。</div>
+    <label>同步码</label>
+    <div style="display:flex;gap:8px">
+      <input id="syncCode" value="${esc(c.code||"")}" placeholder="例如 AB12CD" autocapitalize="characters">
+      <button class="btn ghost small" style="width:auto;white-space:nowrap;margin:0" onclick="document.getElementById('syncCode').value=newCode()">生成</button>
+    </div>
+    <label>Supabase 项目地址</label>
+    <input id="syncUrl" value="${esc(c.url||"")}" placeholder="https://xxxx.supabase.co">
+    <label>anon public key</label>
+    <input id="syncKey" value="${esc(c.key||"")}" placeholder="eyJhbGciOi...">
+    <label style="display:flex;align-items:center;gap:8px">
+      <input id="syncAuto" type="checkbox" ${c.auto?"checked":""} style="width:auto"> 自动同步（打开或保存时）
+    </label>
+    <button class="btn" onclick="saveSyncSettings()">保存设置</button>
+    <button class="btn ghost small" onclick="cloudPush(false)">上传到云端</button>
+    <button class="btn ghost small" onclick="cloudPull(false)">从云端恢复</button>
+    <div class="muted" id="syncStatus" style="margin-top:8px">${syncReady()?"已配置":"未配置"}</div>
+  </div>`;
+  html += `<div class="card"><h2>备份</h2>
+    <div class="muted">换手机、清缓存前，先导出一份 JSON 存到网盘。</div>
+    <button class="btn ghost small" onclick="exportBackup()">导出备份文件</button>
+    <label class="btn ghost small" style="text-align:center;cursor:pointer">导入备份文件
+      <input type="file" accept="application/json" onchange="importBackup(event)" style="display:none">
+    </label>
+  </div>`;
+  document.getElementById("page-me").innerHTML = html;
+}
+function saveProfile(){
+  const q = p();
+  q.name = document.getElementById("f_name").value.trim() || "同学";
+  q.sex = document.getElementById("f_sex").value;
+  q.age = Number(document.getElementById("f_age").value);
+  q.height = Number(document.getElementById("f_height").value);
+  q.weight = Number(document.getElementById("f_weight").value);
+  q.body_fat = Number(document.getElementById("f_bf").value);
+  q.muscle = Number(document.getElementById("f_muscle").value);
+  q.goal = document.getElementById("f_goal").value;
+  q.activity = document.getElementById("f_act").value;
+  q.scene = document.getElementById("f_scene").value;
+  q.experience = document.getElementById("f_exp").value;
+  q.schedule = document.getElementById("f_sch").value;
+  q.start_time = document.getElementById("f_time").value;
+  q.session_min = Number(document.getElementById("f_min").value) || 75;
+  save(); toast("已保存");
+  document.getElementById("headSub").textContent = `${q.sex} · ${q.height}cm · ${q.weight}kg · ${q.goal} · ${q.scene}`;
+  renderAll();
+}
+function resetAll(){
+  if(!confirm("恢复到默认档案并清空记录？")) return;
+  S = defaults(); save(); renderAll(); toast("已恢复默认");
+}
+
+/* ---------------- 导航与启动 ---------------- */
+function renderAll(){ renderToday(); renderDiet(); renderTrain(); renderLog(); renderMe(); }
+document.querySelectorAll("nav button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("page-"+btn.dataset.page).classList.add("active");
+    window.scrollTo({top:0});
+  });
+});
+(function init(){
+  const q = p();
+  document.getElementById("headSub").textContent = `${q.sex} · ${q.height}cm · ${q.weight}kg · ${q.goal} · ${q.scene}`;
+  renderAll();
+  if (syncReady()) cloudPull(true);
+})();
+</script>
+</body>
+</html>
